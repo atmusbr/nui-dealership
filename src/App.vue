@@ -58,7 +58,9 @@ const vehicle = computed(() => vehicles.value[currentVehicle.value]);
 import { formatNumber as format } from "@utils/formatNumber";
 
 const discount = (price, vehicleClass) =>
-  Math.floor(price * (discounts.value[vehicleClass] ?? discounts.value.Default ?? 1));
+  Math.floor(
+    price * (discounts.value[vehicleClass] ?? discounts.value.Default ?? 1),
+  );
 
 const mount = () => fetchNui("Mount", { Vehicle: currentVehicle.value });
 const drive = () => fetchNui("Drive", { Vehicle: currentVehicle.value });
@@ -190,7 +192,11 @@ onMounted(() => {
           />
           <div
             class="absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40"
-            :class="theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle'"
+            :class="
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle'
+            "
           ></div>
           <Scribble
             class="absolute -top-[29.5rem] -left-[25rem] w-[50rem] h-[50rem]"
@@ -198,7 +204,11 @@ onMounted(() => {
           />
           <div
             class="absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20"
-            :class="theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle'"
+            :class="
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle'
+            "
           ></div>
         </div>
       </div>
@@ -211,7 +221,9 @@ onMounted(() => {
         class="absolute top-0 left-16 py-16 w-96 h-full flex flex-col items-stretch gap-12"
       >
         <img :src="logo" class="h-16 w-full object-center object-contain" />
-        <div class="flex-1 w-full flex flex-col items-stretch gap-2 overflow-hidden">
+        <div
+          class="flex-1 w-full flex flex-col items-stretch gap-2 overflow-hidden"
+        >
           <div class="flex items-center gap-2">
             <ArrowLeft
               class="w-6 h-6 min-w-6 min-h-6 cursor-pointer text-white/60 hover:text-white transition-colors"
@@ -301,7 +313,8 @@ onMounted(() => {
                   <p>{{ format(discount(item.Gemstone, item.Class)) }}</p>
                 </template>
                 <p v-else>
-                  {{ theme.currency }}{{ format(discount(item.Price, item.Class)) }}
+                  {{ theme.currency
+                  }}{{ format(discount(item.Price, item.Class)) }}
                 </p>
               </div>
             </div>
@@ -339,7 +352,10 @@ onMounted(() => {
         <div class="flex flex-col gap-2">
           <Card v-if="vehicle.Speed">
             <p class="text-white/50">Velocidade</p>
-            <p>{{ vehicle.Speed }} <span class="text-white/50 text-xs">KM/H</span></p>
+            <p
+              >{{ vehicle.Speed }}
+              <span class="text-white/50 text-xs">KM/H</span></p
+            >
           </Card>
           <Card v-if="vehicle.Brake">
             <p class="text-white/50">Freio</p>
@@ -377,7 +393,8 @@ onMounted(() => {
             <p>{{ format(discount(vehicle.Gemstone, vehicle.Class)) }}</p>
           </template>
           <p v-else>
-            {{ theme.currency }}{{ format(discount(vehicle.Price, vehicle.Class)) }}
+            {{ theme.currency
+            }}{{ format(discount(vehicle.Price, vehicle.Class)) }}
           </p>
         </div>
         <button
@@ -418,7 +435,9 @@ onMounted(() => {
         <div
           class="rounded-lg bg-white/[0.025] border border-white/5 p-5 flex items-center justify-between gap-4"
         >
-          <p class="text-white/50">Preço{{ vehicle.Mode === "Rental" ? " total" : "" }}</p>
+          <p class="text-white/50"
+            >Preço{{ vehicle.Mode === "Rental" ? " total" : "" }}</p
+          >
           <p class="font-extrabold text-white whitespace-nowrap">
             <template v-if="vehicle.Gemstone > 0">
               <Gem class="w-3 h-3 min-w-3 min-h-3 inline-flex -mt-1" />
@@ -441,7 +460,8 @@ onMounted(() => {
           </p>
         </div>
         <p class="pt-4 text-center text-white/50">
-          Deseja confirmar {{ vehicle.Mode == "Rental" ? "o aluguel" : "a compra" }}?
+          Deseja confirmar
+          {{ vehicle.Mode == "Rental" ? "o aluguel" : "a compra" }}?
         </p>
       </div>
     </Dialog>
