@@ -16,7 +16,7 @@ import ArrowRight from "@icons/ArrowRight";
 
 
 const display = ref(false);
-const logo = ref("./images/logo.png");
+const logo = ref("./images/logo.webp");
 const search = ref("");
 const sort = ref("name");
 const classes = ref([]);
