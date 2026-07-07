@@ -14,9 +14,9 @@ import Gem from "@icons/Gem";
 import ArrowLeft from "@icons/ArrowLeft";
 import ArrowRight from "@icons/ArrowRight";
 
-const logo = "./images/logo.png";
 
 const display = ref(false);
+const logo = ref("./images/logo.png");
 const search = ref("");
 const sort = ref("name");
 const classes = ref([]);
@@ -120,7 +120,7 @@ const buy = () => {
 watch(display, () => toggleDialog(false));
 
 useNuiEvent("Open", (payload) => {
-  const { Vehicles, Discounts, Tax, TaxTime } = payload;
+  const { Logo, Vehicles, Discounts, Tax, TaxTime } = payload;
   search.value = "";
   vehicles.value = Vehicles;
   discounts.value = Discounts;
@@ -134,6 +134,7 @@ useNuiEvent("Open", (payload) => {
   currentClass.value = classes.value[0] || "";
   currentVehicle.value = Object.keys(filtered.value)[0] || "";
   mount();
+  logo.value = `./images/${Logo}`;
   display.value = true;
 });
 
@@ -382,6 +383,13 @@ onMounted(() => {
             <p>
               {{ theme.currency }}{{ format(Math.round(vehicle.Price * tax)) }}
               <span class="text-white/50 text-xs">{{ taxTime }}</span>
+            </p>
+          </Card>
+          <Card v-if="vehicle.Stock">
+            <p class="text-white/50">Estoque</p>
+            <p>
+              {{ vehicle.StockRemaining > 0 ? format(vehicle.StockRemaining) : "Esgotado" }}
+              <span v-if="vehicle.StockRemaining > 0" class="text-white/50 text-xs">UNIDADES</span>
             </p>
           </Card>
         </div>

@@ -92,11 +92,7 @@ if (import.meta.env.DEV && isBrowser()) {
       Price: 1000000,
       Gemstone: 0,
       Weight: 250,
-      Speed: 250,
-      Brake: 0.8,
-      Gears: 8,
-      Acceleration: 0.9,
-      Performance: "A",
+      Stock: 5
     },
     zentorno: {
       Name: "Zentorno",
@@ -147,6 +143,7 @@ if (import.meta.env.DEV && isBrowser()) {
     send,
     open: () =>
       send("Open", {
+        Logo: "logo.webp",
         Vehicles: vehicles,
         Discounts: { Default: 1, Esportivo: 0.9 },
         Tax: 0.05,
