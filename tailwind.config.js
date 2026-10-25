@@ -33,6 +33,8 @@ export default {
       backgroundImage: {
         // Gradiente diagonal (estilo "cartão"): from -> to, ambos ~0.9.
         default:
+          "linear-gradient(to right, rgb(var(--from) / var(--tw-bg-opacity, 0.9)), rgb(var(--to) / 0) 60%)",
+        card:
           "linear-gradient(to bottom right, rgb(var(--from) / var(--tw-bg-opacity, 0.9)), rgb(var(--to) / var(--tw-bg-opacity, 0.9)))",
         "shadow-circle":
           "radial-gradient(circle, rgb(var(--main)), rgb(var(--main) / 0) 75%)",

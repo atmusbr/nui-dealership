@@ -3,7 +3,7 @@ import { theme } from "@stores/theme";
 </script>
 
 <template>
-  <div class="relative bg-default rounded-lg overflow-hidden">
+  <div class="spec-card relative bg-card rounded-lg overflow-hidden">
     <div
       class="absolute top-0 left-0 w-full h-full z-0 pointer-events-none opacity-40"
     >
@@ -33,7 +33,7 @@ import { theme } from "@stores/theme";
       ></div>
     </div>
     <div
-      class="relative z-10 flex items-center justify-between h-16 min-h-16 px-6"
+      class="spec-card-content relative z-10 flex items-center justify-between h-14 min-h-14 px-4"
     >
       <slot />
     </div>

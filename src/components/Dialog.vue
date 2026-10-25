@@ -12,6 +12,7 @@ const props = defineProps({
   title: { type: String, required: true, default: "Título" },
   icon: { type: Object, required: true },
   loading: { type: Boolean, required: false, default: false },
+  confirmDisabled: { type: Boolean, default: false },
 });
 const emit = defineEmits(["close", "confirm"]);
 
@@ -22,7 +23,7 @@ provide("dialogIgnore", dialogIgnore);
 onClickOutside(target, () => close(), { ignore: dialogIgnore });
 
 const confirm = () => {
-  if (!props.loading) emit("confirm");
+  if (!props.loading && !props.confirmDisabled) emit("confirm");
 };
 const close = () => {
   if (!props.loading) emit("close");
@@ -34,7 +35,7 @@ const close = () => {
     <Transition name="fade" appear>
       <div
         v-if="show"
-        class="fixed top-0 left-0 w-full h-full flex items-center justify-center z-[9994] bg-default bg-opacity-80"
+        class="fixed top-0 left-0 w-full h-full flex items-center justify-center z-[9994] bg-card bg-opacity-80"
       ></div>
     </Transition>
     <Transition name="zoom" appear>
@@ -44,10 +45,13 @@ const close = () => {
       >
         <div
           ref="target"
-          class="bg-from/80 p-7 rounded-2xl shadow-sm flex flex-col w-[35rem] backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="title"
+          class="bg-from/95 border border-white/10 p-7 rounded-2xl shadow-sm flex flex-col w-[35rem]"
         >
           <div
-            class="overflow-hidden rounded-lg bg-white/[0.025] border border-white/5 p-5 px-7 flex items-center justify-between mb-8"
+            class="overflow-hidden rounded-lg bg-white/[0.025] border border-white/5 p-5 px-7 flex items-center justify-between mb-6"
           >
             <div class="flex items-center gap-4">
               <component
@@ -63,15 +67,15 @@ const close = () => {
             />
           </div>
           <slot />
-          <div class="w-full flex flex-col items-center text-center mt-8">
+          <div class="w-full flex flex-col items-center text-center mt-6">
             <button
-              class="rounded-lg py-3 px-16 flex items-center gap-2 transition-colors"
+              class="rounded-lg py-3 px-10 flex items-center justify-center gap-2 transition-colors"
               :class="[
                 theme.grayscale
                   ? 'bg-white text-black hover:bg-neutral-300 disabled:bg-white/50 disabled:hover:bg-white/50'
                   : 'bg-main hover:bg-mainHover text-mainText disabled:bg-main/50 disabled:hover:bg-main/50 disabled:text-mainText/50',
               ]"
-              :disabled="loading"
+              :disabled="loading || confirmDisabled"
               @click="confirm"
             >
               <Spinner v-if="loading" class="size-5 min-w-5" />
